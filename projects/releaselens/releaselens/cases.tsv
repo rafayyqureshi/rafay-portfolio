@@ -1,0 +1,51 @@
+# package | symbol relative to package | illustrative caller | expected incompatibility
+click|testing.CliRunner.__init__|CliRunner(mix_stderr=False)|1
+click|core.Parameter.make_metavar|param.make_metavar()|1
+click|core.Argument.make_metavar|argument.make_metavar()|1
+click|types.Choice.get_metavar|choice.get_metavar(param)|1
+click|types.DateTime.get_metavar|date.get_metavar(param)|1
+click|types.ParamType.get_metavar|kind.get_metavar(param)|1
+click|types.Choice.get_missing_message|choice.get_missing_message(param)|1
+click|types.ParamType.get_missing_message|kind.get_missing_message(param)|1
+click|core.Command.get_help|command.get_help(ctx)|0
+click|core.Command.get_params|command.get_params(ctx)|0
+click|core.Command.get_usage|command.get_usage(ctx)|0
+click|core.Context.get_help|ctx.get_help()|0
+click|core.Context.get_usage|ctx.get_usage()|0
+click|core.Context.get_parameter_source|ctx.get_parameter_source("port")|0
+click|types.Choice.__init__|Choice(["yes", "no"], case_sensitive=False)|0
+click|testing.CliRunner.invoke|runner.invoke(cli, ["--help"])|0
+flask|app.Flask.before_first_request|app.before_first_request(setup)|1
+flask|blueprints.Blueprint.before_app_first_request|bp.before_app_first_request(setup)|1
+flask|json.htmlsafe_dumps|htmlsafe_dumps(payload)|1
+flask|json.htmlsafe_dump|htmlsafe_dump(payload, stream)|1
+flask|app.Flask.env|app.env|1
+flask|app.Flask.session_cookie_name|app.session_cookie_name|1
+flask|app.Flask.propagate_exceptions|app.propagate_exceptions|1
+flask|app.Flask.templates_auto_reload|app.templates_auto_reload|1
+flask|app.Flask.use_x_sendfile|app.use_x_sendfile|1
+flask|config.Config.from_file|config.from_file("app.json", load=json.load)|0
+flask|config.Config.from_envvar|config.from_envvar("CONFIG", silent=True)|0
+flask|config.Config.from_mapping|config.from_mapping(settings)|0
+flask|config.Config.get_namespace|config.get_namespace("APP_")|0
+flask|app.Flask.test_client|app.test_client(use_cookies=False)|0
+flask|app.Flask.register_blueprint|app.register_blueprint(bp)|0
+flask|app.Flask.add_url_rule|app.add_url_rule("/", view_func=index)|0
+flask|blueprints.Blueprint.__init__|Blueprint("", __name__)|1
+werkzeug|wsgi.get_query_string|get_query_string(environ)|1
+werkzeug|wsgi.get_script_name|get_script_name(environ)|1
+werkzeug|wsgi.pop_path_info|pop_path_info(environ)|1
+werkzeug|wsgi.peek_path_info|peek_path_info(environ)|1
+werkzeug|wsgi.extract_path_info|extract_path_info(base, path)|1
+werkzeug|wrappers.request.Request.get_json|request.get_json()|1
+werkzeug|wsgi.get_current_url|get_current_url(environ, root_only=True)|0
+werkzeug|wsgi.get_host|get_host(environ)|0
+werkzeug|wsgi.responder|responder(handler)|0
+werkzeug|wsgi.wrap_file|wrap_file(environ, file)|0
+werkzeug|test.Client.get|client.get("/items")|0
+werkzeug|test.Client.post|client.post("/items", data=payload)|0
+werkzeug|test.Client.open|client.open("/", follow_redirects=True)|0
+werkzeug|wrappers.response.Response.get_json|response.get_json(silent=True)|0
+werkzeug|wrappers.response.Response.get_app_iter|response.get_app_iter(environ)|0
+werkzeug|wrappers.request.Request.__init__|Request(environ, shallow=True)|0
+werkzeug|wsgi.get_path_info|get_path_info(environ)|0
