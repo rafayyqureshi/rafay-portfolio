@@ -10,7 +10,7 @@ if out.exists():
     shutil.rmtree(out)
 for name in (
     "index.html", "styles.css", "app.js", "site-config.js",
-    "assets/favicon.svg", "assets/rafay-portrait.webp", "assets/training.png",
+    "assets/favicon.svg", "assets/rafay-portrait.webp", "assets/classifier.json", "assets/cases.json",
     "assets/projects/creventa.webp", "assets/projects/kokobeo.webp",
     "assets/projects/buycondo.webp",
 ):

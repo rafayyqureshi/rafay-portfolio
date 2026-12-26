@@ -22,32 +22,39 @@
 <div><small><i></i> Multan, Pakistan</small>
 <h1>Rafay Qureshi<span>.</span></h1>
 <h2>Software engineer focused on applied ML and full-stack development.</h2>
-<p>I build Python APIs and web interfaces that help people make sense of data, from vessel positions to the words in a support ticket.</p>
+<p>I build Python APIs and web interfaces that help people make sense of data, from vessel positions to emotion labels in English text.</p>
 <div class="links"><a class="button" href="#work">Explore projects ↓</a><a href="https://github.com/rafayyqureshi">GitHub ↗︎</a></div></div>
 <figure class="portrait"><img src="assets/rafay-portrait.webp" width="1122" height="1402" alt="Portrait of Rafay Qureshi" fetchpriority="high"></figure>
 </section>
 <section id="work"><small>01 / Engineering</small><h2>Selected projects</h2>
-<article>
-<div><small>Python · Flask · WebSockets</small><h3>AIS Stream</h3>
-<p>When two ships are on crossing courses, how close will they get? This prototype processes vessel reports and exposes positions, trajectories and estimated separation through a Flask API.</p>
-<p>Move the time slider to explore a simplified crossing at constant speeds. The example uses synthetic positions and is for illustration only.</p>
-<div class="links"><a href="https://github.com/rafayyqureshi/aisstream">Repository ↗︎</a><a href="https://github.com/rafayyqureshi/aisstream/blob/main/cpa_utils.py">Geometry code ↗︎</a></div></div>
-<figure class="plot"><small>Simulated crossing</small>
-<svg viewBox="0 0 400 208" role="img" aria-label="Two vessel paths intersect. The ships pass closest at minute fifteen.">
+<article id="ais">
+<div><small>Geospatial ML · Random forest</small><h3>AIS Stream</h3>
+<p>How far will a vessel be from its projected position in 60 seconds? I trained a model to estimate that miss using speed, course and recent changes in motion.</p>
+<p>On 1,794 cases from 17 vessels excluded from training, the model estimated the miss with <b>21.75 m mean absolute error</b>. A constant median estimate scored 34.80 m.</p>
+<div class="links"><a href="https://github.com/rafayyqureshi/aisstream">Repository ↗︎</a><a href="https://github.com/rafayyqureshi/aisstream/blob/main/evaluate_ais.py">Evaluation code ↗︎</a></div></div>
+<figure class="plot"><small>Gothenburg · 05 July 2017</small>
+<svg viewBox="0 0 400 192" role="img" aria-label="One minute of vessel motion relative to the start. Blue indicates the forecast. Green indicates the measured endpoint.">
 <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#47665d" stroke-width=".65"/></pattern></defs>
-<rect width="400" height="208" fill="url(#grid)"/>
-<g fill="none" stroke-width="2" stroke-dasharray="5 6"><path d="M40 144L360 64" stroke="#c8ef87"/><path d="M60 24L380 104" stroke="#8edbfe"/></g>
-<path id="gap" stroke="white" d="M200 104L220 64"/>
-<g id="shipA" transform="translate(200 104)"><path d="M13 0L-9 8L-5 0L-9 -8Z" transform="rotate(-14)" fill="#c8ef87"/></g>
-<g id="shipB" transform="translate(220 64)"><path d="M13 0L-9 8L-5 0L-9 -8Z" transform="rotate(14)" fill="#8edbfe"/></g></svg>
-<div class="readout"><label for="minute">Time <b id="time">10 min</b></label><output for="minute" id="distance">1.12 km apart</output></div>
-<input id="minute" type="range" min="0" max="20" value="10" step="1">
-</figure></article>
-<article><div><small>PyTorch · BERT · GPT · Streamlit</small><h3>EmotionSense2</h3>
-<p>I built a workflow for comparing how two language models classify the same text across six emotions. The training scripts cover data preparation, fine-tuning and checkpoint creation.</p>
-<p>The Streamlit app can run with illustrative scores. To reproduce model predictions, train and load the local checkpoints.</p>
-<div class="links"><a href="https://github.com/rafayyqureshi/EmotionSense2">Repository ↗︎</a><a href="https://github.com/rafayyqureshi/EmotionSense2/blob/main/src/train.py">Training code ↗︎</a></div></div>
-<figure class="chart"><a href="https://github.com/rafayyqureshi/EmotionSense2/blob/main/results/BERT_Emotion_Classifier_training_curves.png"><img src="assets/training.png" alt="BERT training curves from the EmotionSense2 experiment" loading="lazy"><figcaption>Open the original experiment figure ↗︎</figcaption></a></figure></article>
+<rect width="400" height="192" fill="url(#grid)"/>
+<g transform="translate(200 96)" fill="none" stroke-width="2">
+<path id="pred" stroke="#8edbfe" stroke-dasharray="5 4"/><path id="track" stroke="#c8ef87"/>
+<circle r="4" fill="white"/><circle id="target" r="8" stroke="#8edbfe"/><circle id="actual" r="4" fill="#c8ef87"/></g></svg>
+<div class="legend">Start · <span>○ Forecast</span> · <strong>● Observation</strong></div>
+<label for="case">Record <b id="count"></b></label>
+<input id="case" type="range" min="0" max="99" value="0" disabled>
+<output id="stamp" for="case">Loading archive…</output>
+<div class="readout"><span>Estimated miss <b id="estimated"></b></span><span>Actual miss <b id="miss"></b></span></div>
+<figcaption>100 held-out records · Danish Maritime Authority via MovingPandas. North is up. Each view scales to the selected record.</figcaption></figure>
+</article>
+<article id="emotion"><div><small>Natural language processing · Python</small><h3>EmotionSense2</h3>
+<p>Type an English sentence to run my six-class text classifier locally. I trained it on 15,969 deduplicated posts from the DAIR-AI Emotion dataset.</p>
+<p><b>88.82% accuracy · 0.844 macro F1</b> on 1,986 held-out texts. The most frequent label alone scored 34.64% accuracy. The model uses TF-IDF and logistic regression, so it can miss sarcasm and negation.</p>
+<div class="links"><a href="https://github.com/rafayyqureshi/EmotionSense2">Repository ↗︎</a><a href="https://github.com/rafayyqureshi/EmotionSense2/blob/main/metrics.json">Per-class results ↗︎</a></div></div>
+<form class="chart" id="classify"><label for="query">What does the wording suggest?</label>
+<textarea id="query" placeholder="Write an English sentence…" rows="3" maxlength="3000" required></textarea>
+<button class="button" disabled>Classify text</button>
+<div id="scores" role="status">Loading model…</div>
+<p>Text stays in your browser. Scores reflect learned word associations and can be wrong.</p></form></article>
 </section>
 <section id="web"><small>02 / Client work</small><h2>Selected websites</h2>
 <p>These screenshots document my web work. The live sites may include later changes by other contributors.</p>
