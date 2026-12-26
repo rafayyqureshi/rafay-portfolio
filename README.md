@@ -1,84 +1,23 @@
-# Muhammad Rafay Qureshi — Software Engineering Portfolio
+# Rafay Qureshi · Software engineering portfolio
 
-**Full-stack development · AI integrations · Responsive interfaces**
+[View portfolio](https://rafay-qureshi-studio.netlify.app/) · [GitHub profile](https://github.com/rafayyqureshi)
 
-A dark, responsive portfolio that brings website previews, project details and interactive frontend concepts into one clear browsing experience.
+Two engineering projects, three examples of client work and a browser-based simulation. The site uses semantic HTML, responsive CSS and vanilla JavaScript.
 
-## [Live Lab](https://rafay-qureshi-studio.netlify.app/#live-lab)
+## Explore the projects
 
-Ten browser tools with individual public repositories. Run one deterministic example per product in the portfolio, or clone a product and run its full test suite with Node.js 22. The checks run locally and are independent of hosting availability. Embedded demos and card images use the copies deployed under `/live/` on the studio website. Each product also has a separate Netlify address.
+- **[AIS Stream](https://github.com/rafayyqureshi/aisstream)** processes vessel reports and calculates closest approach. Move the slider in the portfolio to see two simulated vessels pass 0.50 km apart at minute 15. The example uses synthetic data and runs independently of the Flask API.
+- **[EmotionSense2](https://github.com/rafayyqureshi/EmotionSense2)** compares BERT and GPT classifiers for six emotions. The [training figure](https://github.com/rafayyqureshi/EmotionSense2/blob/main/results/BERT_Emotion_Classifier_training_curves.png) shows one BERT experiment.
 
-| Product | Domain | Source | Tests |
-| --- | --- | --- | ---: |
-| [Prism Score](https://prism-score-rafay.netlify.app/) | Photo sonification | [GitHub](https://github.com/rafayyqureshi/prism-score) | 15 |
-| [TapTrace](https://taptrace-rafay.netlify.app/) | Rhythm retrieval | [GitHub](https://github.com/rafayyqureshi/taptrace) | 11 |
-| [Inkshift](https://inkshift-rafay.netlify.app/) | Model explanations | [GitHub](https://github.com/rafayyqureshi/inkshift) | 10 |
-| [BolBridge](https://bolbridge-rafay.netlify.app/) | Bilingual triage | [GitHub](https://github.com/rafayyqureshi/bolbridge) | 11 |
-| [Rover Rescue](https://rover-rescue-rafay.netlify.app/) | Robot planning | [GitHub](https://github.com/rafayyqureshi/rover-rescue) | 10 |
-| [Flipfield](https://flipfield-rafay.netlify.app/) | Counterfactual search | [GitHub](https://github.com/rafayyqureshi/flipfield) | 8 |
-| [Parcel Rescue](https://parcel-rescue-rafay.netlify.app/) | Dynamic dispatch | [GitHub](https://github.com/rafayyqureshi/parcel-rescue) | 7 |
-| [Clausewake](https://clausewake-rafay.netlify.app/) | Revision alignment | [GitHub](https://github.com/rafayyqureshi/clausewake) | 13 |
-| [Bufferline](https://bufferline-rafay.netlify.app/) | Demand simulation | [GitHub](https://github.com/rafayyqureshi/bufferline) | 17 |
-| [Shiftglass](https://shiftglass-rafay.netlify.app/) | Cohort attribution | [GitHub](https://github.com/rafayyqureshi/shiftglass) | 8 |
+The client section includes screenshots of Creventa, Kokobeo and BuyCondo.sg. Their live sites may have changed since the captures.
 
-The Inkshift check uses a derived classifier and a single UCI Optical Recognition of Handwritten Digits sample. [Attribution and license](https://github.com/rafayyqureshi/inkshift/blob/main/web/DATA-CREDITS.txt).
+## Local preview
 
-### Rebuild the portfolio
+Run these commands from the repository root with Python 3 installed.
 
-Serve the repository directly for a quick preview using the hosted demo frames. For a complete deployment, run `python3 build.py` on Python 3.10 or newer with internet access. This fetches ten pinned public web directories and their cover images into `dist/live`. Serve the resulting `dist` directory from the site root. Set the optional `STUDIO_PUBLIC_EMAIL` environment variable only to an address intended to appear on the published site. With no value, the primary contact uses GitHub.
+```sh
+python3 build.py
+python3 -m http.server 8080 --directory dist
+```
 
-The Live Lab checks run the bundled core routines against deterministic fixtures. The browser renders a fresh demo when the visitor opens the preview. Direct product URLs open standalone Netlify projects. [Browse the complete collection](https://curious-machines-rafay.netlify.app/).
-
-## Website previews
-
-| Creventa | Kokobeo | BuyCondo.sg |
-| --- | --- | --- |
-| [![Creventa website capture](assets/projects/creventa.webp)](https://creventa.com/) | [![Kokobeo website capture](assets/projects/kokobeo.webp)](https://kokobeo.com/) | [![BuyCondo.sg website capture](assets/projects/buycondo.webp)](https://buycondo.sg/) |
-
-These are current public-site captures. Live sites may include subsequent changes by other contributors. Their underlying client source code is not included.
-
-## Interactive concepts
-
-| Project | Working interactions | Source |
-| --- | --- | --- |
-| Aether | Template-based writing, tone controls and clipboard export | [Standalone repository](https://github.com/rafayyqureshi/aether-writing-studio) |
-| Kanso | Product filters, bag quantities and totals | [Standalone repository](https://github.com/rafayyqureshi/kanso-storefront) |
-| Pulse | Reporting periods, charts and subscription search | [Standalone repository](https://github.com/rafayyqureshi/pulse-analytics) |
-| Haven | Property filters and saved sample homes | [Standalone repository](https://github.com/rafayyqureshi/haven-property-search) |
-| Flowboard | Create tasks and move work through a Kanban board | [Standalone repository](https://github.com/rafayyqureshi/flowboard-workspace) |
-| Context | Browser-local search across sample knowledge sources | Project dialog in this portfolio |
-| Forma | Browser-local commerce reporting controls | Project dialog in this portfolio |
-
-All seven are original frontend concepts. They use sample content; they do not process payments or send live AI requests.
-
-## Run locally
-
-~~~bash
-python -m http.server 8000
-~~~
-
-Open http://localhost:8000. The site has no build step and requires no API key or package installation.
-
-## Interface details
-
-- Clear service descriptions and readable typography.
-- Project filters, screenshot previews and keyboard-accessible dialogs.
-- Responsive navigation and layouts.
-- Reduced-motion support.
-- A professional portrait and consistent project imagery.
-
-## Code map
-
-| Path | Purpose |
-| --- | --- |
-| index.html | Page structure and content |
-| styles.css, dark.css, clarity.css | Base styles, dark theme and readability refinements |
-| app.js | Navigation, project filtering and dialog behavior |
-| projects.js | Project information and preview references |
-| site-config.js | Public contact and canonical-URL configuration |
-| demos/ | Standalone concept pages and shared interaction assets |
-| assets/projects/ | Real website captures and concept screenshots |
-
-Contact details can be configured in site-config.js. Keep private credentials out of client-side code.
-
-[GitHub profile](https://github.com/rafayyqureshi)
+Open [localhost](http://localhost:8080). The build recreates `dist/` using local assets. Netlify runs the same build. Set `STUDIO_PUBLIC_EMAIL` to display a public contact link. If omitted, visitors can still reach the GitHub profile.
