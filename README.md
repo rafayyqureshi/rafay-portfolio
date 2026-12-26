@@ -6,6 +6,8 @@ The portfolio runs an English text classifier in the browser and displays record
 
 ## Explore the projects
 
+[Live AIS records](https://rafay-qureshi.netlify.app/#ais) · [Live emotion classifier](https://rafay-qureshi.netlify.app/#emotion)
+
 - **[AIS Stream](https://github.com/rafayyqureshi/aisstream)** compares estimated and measured forecast errors. The slider indexes 100 historical records, each with an observation 60 seconds after the forecast origin. These come from the Danish Maritime Authority via MovingPandas.
 - **[EmotionSense2](https://github.com/rafayyqureshi/EmotionSense2)** uses the same TF-IDF vocabulary, IDF weights and logistic regression coefficients as the Python implementation. Its test macro F1 on DAIR-AI Emotion was 0.844. No known terms means no classification.
 
