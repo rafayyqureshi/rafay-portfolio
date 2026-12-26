@@ -1,6 +1,6 @@
 # Rafay Qureshi · Software engineering portfolio
 
-[View portfolio](https://rafay-qureshi-studio.netlify.app/) · [GitHub profile](https://github.com/rafayyqureshi)
+[View portfolio](https://rafay-qureshi.netlify.app/) · [GitHub profile](https://github.com/rafayyqureshi)
 
 Two engineering projects, three examples of client work and a browser-based simulation. The site uses semantic HTML, responsive CSS and vanilla JavaScript.
 
@@ -20,4 +20,4 @@ python3 build.py
 python3 -m http.server 8080 --directory dist
 ```
 
-Open [localhost](http://localhost:8080). The build recreates `dist/` using local assets. Netlify runs the same build. Set `STUDIO_PUBLIC_EMAIL` to display a public contact link. If omitted, visitors can still reach the GitHub profile.
+Open [localhost](http://localhost:8080). The build recreates `dist/` using local assets. The live site uses a manual Netlify deployment. Publish the contents of `dist/` after each change. Set `STUDIO_PUBLIC_EMAIL` to display a public contact link. If omitted, visitors can still reach the GitHub profile.
